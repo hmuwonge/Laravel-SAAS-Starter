@@ -19,6 +19,15 @@ import {
     LayoutGrid,
     Settings,
     ShieldAlert,
+    ShoppingCart,
+    DollarSign,
+    Package,
+    Users,
+    Tag,
+    Truck,
+    FileText,
+    Calculator,
+    TrendingUp,
 } from 'lucide-react';
 import { useMemo } from 'react';
 
@@ -32,6 +41,53 @@ const getMainNavItems = (
             href: '/dashboard',
             icon: LayoutGrid,
         },
+        // RetailSmart Modules
+        {
+            title: t('navigation.pos', 'POS'),
+            href: '/sales',
+            icon: ShoppingCart,
+        },
+        {
+            title: t('navigation.sales', 'Sales'),
+            href: '/sales',
+            icon: DollarSign,
+        },
+        {
+            title: t('navigation.inventory', 'Inventory'),
+            href: '/inventory',
+            icon: Package,
+        },
+        {
+            title: t('navigation.customers', 'Customers'),
+            href: '/customers',
+            icon: Users,
+        },
+        {
+            title: t('navigation.items', 'Items'),
+            href: '/items',
+            icon: Tag,
+        },
+        {
+            title: t('navigation.suppliers', 'Suppliers'),
+            href: '/suppliers',
+            icon: Truck,
+        },
+        {
+            title: t('navigation.purchases', 'Purchases'),
+            href: '/purchases',
+            icon: FileText,
+        },
+        {
+            title: t('navigation.accounting', 'Accounting'),
+            href: '/accounting',
+            icon: Calculator,
+        },
+        {
+            title: t('navigation.reports', 'Reports'),
+            href: '/reports',
+            icon: TrendingUp,
+        },
+        // SAAS Starter Features
         {
             title: t('navigation.usage', 'Usage'),
             href: '/usage',

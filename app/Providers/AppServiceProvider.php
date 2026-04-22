@@ -14,7 +14,13 @@ use App\Listeners\LogSuccessfulLogin;
 use App\Listeners\LogWebhookCall;
 use App\Models\FeatureFlag;
 use App\Models\Workspace;
+use App\Models\Item;
+use App\Models\Sale;
+use App\Models\InventoryLocation;
 use App\Observers\ActivityLogObserver;
+use App\Observers\ItemObserver;
+use App\Observers\SaleObserver;
+use App\Observers\StockObserver;
 use App\Policies\WorkspacePolicy;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
@@ -78,6 +84,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Activity::observe(ActivityLogObserver::class);
+        Item::observe(ItemObserver::class);
+        Sale::observe(SaleObserver::class);
+        InventoryLocation::observe(StockObserver::class);
 
         Gate::policy(Workspace::class, WorkspacePolicy::class);
 
